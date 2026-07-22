@@ -1,4 +1,4 @@
-/* CSS Theme Variables */
+/* Mobile-First Theme Variables */
 :root {
   --bg-main: #0f172a;
   --card-bg: #1e293b;
@@ -7,8 +7,8 @@
   --text-muted: #94a3b8;
   --input-bg: #0f172a;
   --input-border: #334155;
-  --item-bg: #0f172a80;
-  --item-border: #33415560;
+  --item-bg: #1e293b;
+  --item-border: #334155;
   --badge-bg: #3b82f61a;
   --badge-text: #60a5fa;
   --badge-border: #2563eb40;
@@ -24,7 +24,7 @@
   --text-muted: #64748b;
   --input-bg: #f1f5f9;
   --input-border: #cbd5e1;
-  --item-bg: #f8fafc;
+  --item-bg: #ffffff;
   --item-border: #e2e8f0;
   --badge-bg: #eff6ff;
   --badge-text: #2563eb;
@@ -33,51 +33,61 @@
   --pill-active-text: #ffffff;
 }
 
-/* Base Layout */
+/* Full Screen App Shell for Mobile */
+body, html {
+  height: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg-main);
+}
+
 .app-container {
   min-height: 100vh;
+  min-height: 100dvh; /* Adapts to mobile browser navigation bars */
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 50px 20px;
   background-color: var(--bg-main);
   transition: background-color 0.3s ease;
-  position: relative;
+  padding: 0;
 }
 
+/* Mobile-Native Card Wrapper */
 .finder-card {
   width: 100%;
-  max-width: 720px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
-  transition: all 0.3s ease;
+  max-width: 500px; /* Constrained for tablet/desktop, 100% full width on mobile */
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg-main);
+  border: none;
+  padding: 20px 16px 40px 16px;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Header */
+/* Native App Header */
 .card-header {
-  margin-bottom: 24px;
+  margin-bottom: 16px;
+  padding-top: env(safe-area-inset-top); /* Handles notch spacing */
 }
 
 .header-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .title {
-  font-size: 26px;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: 800;
   color: var(--text-main);
+  letter-spacing: -0.5px;
 }
 
 .badge {
@@ -86,50 +96,47 @@
   border: 1px solid var(--badge-border);
   padding: 4px 10px;
   border-radius: 9999px;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .theme-toggle-btn {
-  background: var(--input-bg);
+  background: var(--card-bg);
   color: var(--text-main);
-  border: 1px solid var(--input-border);
+  border: 1px solid var(--card-border);
   padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 13px;
+  border-radius: 20px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.theme-toggle-btn:hover {
-  border-color: #3b82f6;
 }
 
 .subtitle {
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 13px;
 }
 
-/* Form Styles */
+/* Add Item Form (Native Card Style) */
 .add-form {
   display: flex;
+  flex-direction: column;
   gap: 10px;
   margin-bottom: 20px;
-  flex-wrap: wrap;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  padding: 14px;
+  border-radius: 16px;
 }
 
 .form-input {
-  flex: 1;
-  min-width: 160px;
+  width: 100%;
   padding: 12px 14px;
   background-color: var(--input-bg);
   border: 1px solid var(--input-border);
-  border-radius: 8px;
+  border-radius: 10px;
   color: var(--text-main);
-  font-size: 14px;
+  font-size: 15px;
   outline: none;
-  transition: all 0.2s ease;
 }
 
 .form-input:focus {
@@ -137,83 +144,68 @@
 }
 
 .add-btn {
+  width: 100%;
   background-color: #2563eb;
   color: #ffffff;
   border: none;
-  padding: 12px 20px;
-  border-radius: 8px;
-  font-weight: 600;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 700;
   font-size: 14px;
   cursor: pointer;
-  transition: background-color 0.2s;
 }
 
-.add-btn:hover {
-  background-color: #1d4ed8;
-}
-
-/* Controls Wrapper (Search & Sort) */
+/* Search & Sort Row */
 .controls-wrapper {
   display: flex;
-  gap: 10px;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
 .search-input {
-  flex: 2;
-  min-width: 200px;
+  flex: 1;
   padding: 10px 14px;
-  background-color: var(--input-bg);
-  border: 1px solid var(--input-border);
-  border-radius: 8px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
   color: var(--text-main);
   font-size: 14px;
   outline: none;
-}
-
-.search-input:focus {
-  border-color: #3b82f6;
 }
 
 .sort-select {
-  flex: 1;
-  min-width: 140px;
-  padding: 10px 14px;
-  background-color: var(--input-bg);
-  border: 1px solid var(--input-border);
-  border-radius: 8px;
+  padding: 10px 10px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
   color: var(--text-main);
-  font-size: 14px;
+  font-size: 13px;
   outline: none;
-  cursor: pointer;
 }
 
-/* Category Filter Pills */
+/* Horizontal Category Filter Pills */
 .category-pills {
   display: flex;
-  gap: 8px;
-  margin-bottom: 24px;
+  gap: 6px;
+  margin-bottom: 18px;
   overflow-x: auto;
   padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.category-pills::-webkit-scrollbar {
+  display: none; /* Hide scrollbar for native app feel */
 }
 
 .pill-btn {
-  background-color: var(--input-bg);
+  background-color: var(--card-bg);
   color: var(--text-muted);
-  border: 1px solid var(--input-border);
+  border: 1px solid var(--card-border);
   padding: 6px 14px;
-  border-radius: 9999px;
+  border-radius: 20px;
   font-size: 12px;
   font-weight: 600;
-  cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s ease;
-}
-
-.pill-btn:hover {
-  color: var(--text-main);
-  border-color: #3b82f6;
 }
 
 .pill-btn.active {
@@ -222,7 +214,7 @@
   border-color: var(--pill-active-bg);
 }
 
-/* Item List */
+/* Item List Flow (Mobile Card Style) */
 .items-list {
   display: flex;
   flex-direction: column;
@@ -236,14 +228,9 @@
   justify-content: space-between;
   background-color: var(--item-bg);
   border: 1px solid var(--item-border);
-  border-radius: 10px;
+  border-radius: 14px;
   padding: 14px 16px;
-  animation: fadeIn 0.25s ease-in-out;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .item-info {
@@ -254,53 +241,42 @@
 
 .item-name {
   font-weight: 600;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--text-main);
 }
 
 .item-category {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  font-weight: 600;
 }
 
 /* Action Buttons */
 .action-buttons {
   display: flex;
-  gap: 8px;
+  gap: 6px;
+}
+
+.edit-btn, .delete-btn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .edit-btn {
   background-color: #3b82f61a;
   color: #60a5fa;
   border: 1px solid #2563eb40;
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.edit-btn:hover {
-  background-color: #2563eb;
-  color: #ffffff;
 }
 
 .delete-btn {
   background-color: #ef44441a;
   color: #f87171;
   border: 1px solid #ef444440;
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.delete-btn:hover {
-  background-color: #ef4444;
-  color: #ffffff;
 }
 
 .save-btn {
@@ -308,53 +284,46 @@
   color: #ffffff;
   border: none;
   padding: 6px 12px;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 12px;
   font-weight: 600;
-  cursor: pointer;
 }
 
-/* Inline Edit Mode */
 .edit-mode-container {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
 }
 
 .edit-input {
   flex: 1;
-  padding: 8px 12px;
+  padding: 8px 10px;
   background-color: var(--input-bg);
   border: 1px solid var(--input-border);
-  border-radius: 6px;
+  border-radius: 8px;
   color: var(--text-main);
   font-size: 14px;
 }
 
 .empty-state {
   text-align: center;
-  padding: 30px 0;
+  padding: 40px 10px;
   color: var(--text-muted);
   font-size: 14px;
 }
 
-/* Toast Notification Banner */
+/* Floating Bottom Toast Notification */
 .toast-banner {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
   background-color: #2563eb;
   color: #ffffff;
-  padding: 12px 20px;
-  border-radius: 8px;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
-  font-size: 14px;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-size: 13px;
   font-weight: 600;
-  animation: slideUp 0.3s ease;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
   z-index: 1000;
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
 }
